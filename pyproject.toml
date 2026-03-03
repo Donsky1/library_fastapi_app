@@ -1,0 +1,46 @@
+[project]
+name = "fastapi-app"
+version = "0.1.0"
+description = "Library Management API: FastAPI APP"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "alembic>=1.18.4",
+    "fastapi[standard]>=0.134.0",
+    "greenlet>=3.3.2",
+    "mypy>=1.19.1",
+    "pwdlib[argon2]>=0.3.0",
+    "pydantic-settings>=2.13.1",
+    "pyjwt>=2.11.0",
+    "python-multipart>=0.0.22",
+    "ruff>=0.15.4",
+    "sqlmodel>=0.0.37",
+    "uvicorn>=0.41.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = ["alembic/**"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_unused_configs = true
+warn_return_any = true
+warn_unused_ignores = true
+pretty = true
